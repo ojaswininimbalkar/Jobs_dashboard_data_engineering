@@ -1,0 +1,58 @@
+Ojaswini Nimbalkar 
+Data Engineer | Lakehouse & AI-Ready Data | Databricks | PySpark | AWS | Azure 
+Bengaluru, India | +91 8839557493 | ojaswini.nimbalkar@gmail.com | linkedin.com/in/ojaswini-nimbalkar 
+PROFESSIONAL SUMMARY 
+Data Engineer with 4+ years building end-to-end data products on Databricks, AWS and Azure in regulated banking (CECL credit -
+loss forecasting) and healthcare (HIPAA) domains. Own Moody's CECL Accelerator and Data Buffet pipelines from business 
+scoping to production, deliver AI-ready data through Databricks AI/BI Genie and Unity Catalog governance, and turn hours -long 
+jobs into minutes with PySpark and SQL tuning. Expanding into real -time streaming with Apache Kafka and Spark Structured 
+Streaming. 
+WORK EXPERIENCE 
+Data Operations Engineer | Moody's Corporation | Bengaluru Aug 2024 – Present 
+• Own end-to-end data engineering for two Moody's banking products, CECL Accelerator and Data Buffet, as one of two India -
+based engineers: partner with business teams to define goals and scope, then design, build, release and support production 
+pipelines. 
+• Build PySpark and SQL pipelines for the CECL Accelerator and forecasting, processing large -scale loan-level bank portfolio 
+data and macroeconomic scenarios that drive lifetime expected credit loss forecasts under the CECL accounting standard 
+(ASC 326). 
+• Launched Databricks AI/BI Genie spaces for bank clients, letting business users ask questions of credit data in plain English ; 
+curated and optimized Unity Catalog tables, layouts and metadata for fast, accurate answers.  
+• Migrated 7+ production pipelines from Dremio and Apache Airflow to Databricks Workflows on a lakehouse architecture 
+(PySpark, SQL, Unity Catalog, AWS S3), standardizing orchestration and improving maintainability.  
+• Built a centralized, reusable GitHub Actions workflow that serves keys, secrets and configs to all pipeline repositories from  
+one repo, removing duplicated secret callers; key rotations and renames now change in one place.  
+• Automated data quality validation of 2.3M production records with Python, SQL, PySpark and Dremio REST APIs, cutting 
+deployment verification from 2+ hours to 5 minutes. 
+• Automated governance with role-based access control (RBAC) provisioning for Databricks CI and QA environments using 
+Python, Jira and Databricks APIs, validating requests against security rules and ending manual provisioning.  
+Data Engineer | UnitedHealth Group – Optum | Bengaluru Jul 2021 – Nov 2023 
+• Migrated HIPAA-regulated healthcare data pipelines from the on-premise Big Data Platform as a Service (BDPaaS) to 
+Microsoft Azure using Azure Data Factory, Databricks, PySpark, Airflow, Python and SQL.  
+• Designed and maintained 25+ HIPAA-compliant ETL pipelines across 5 projects processing protected health information 
+(PHI), including an Investigative Audit pipeline detecting fraud and overcharging in pharmacy data.  
+• Built a data purge pipeline that resolved recurring storage bottlenecks, freeing 30% storage capacity and reducing 
+infrastructure costs by 15%. 
+• Resolved a high-priority production defect, resynchronizing 1.2M records within 2 hours; mentored and onboarded 3 
+engineers and analysts; received 5 BRAVO awards. 
+Embedded Software Engineering Intern | Honeywell | Bengaluru Jan 2021 – Jun 2021 
+• Developed a C++ data collection algorithm for nRF52840 sensors, improving reading precision by 20%, and built an Android 
+Bluetooth Low Energy (BLE) app for sensor-to-device communication. 
+Machine Learning Intern | TechSim+, E-Cell IIT Roorkee | Remote May 2020 – Jun 2020 
+• Built a CNN model for malaria cell classification and improved speech recognition accuracy to 93% using pocket -sphinx. 
+TECHNICAL SKILLS 
+Languages: Python, SQL, PySpark, Spark SQL, Shell Scripting, C++ 
+Lakehouse & Big Data: Databricks (Workflows, Databricks SQL, AI/BI Genie, Unity Catalog), Apache Spark, Delta Lake, Apache 
+Iceberg, Snowflake, Dremio, Hadoop, Hive 
+Cloud: AWS (S3, Glue, Redshift, EC2, EKS), Azure (Data Factory, Databricks, Data Lake Storage, Azure SQL)  
+Orchestration & DevOps: Apache Airflow, Databricks Workflows, GitHub Actions (reusable workflows), Jenkins, Git, CI/CD, Linux  
+Data Engineering: ETL/ELT, Data Pipelines, Lakehouse Architecture, Data Warehousing, Data Quality, Data Governance, RBAC, 
+Performance Tuning, REST APIs, AI-Ready Data 
+Domain & Compliance: Banking & Credit Risk (CECL, ASC 326, Credit Loss Forecasting), Healthcare (HIPAA, PHI)  
+Currently Learning: Apache Kafka, Spark Structured Streaming, dbt 
+PROJECTS & ACHIEVEMENTS 
+Knowledge Nexus AI – Enterprise Knowledge Assistant | Moody's AI Hackathon 
+• Built an agentic RAG knowledge assistant in a 4-member team using Python, vector search and REST APIs, answering natural -
+language queries over project documentation, learning modules and transcript -indexed training videos to speed up 
+employee onboarding. 
+EDUCATION 
+B.Tech in Computer Science and Engineering | Vellore Institute of Technology, Bhopal | CGPA: 8.34 Aug 2017 – Jul 2021 

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs Apply</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Jobs Apply</div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="tailor">Tailor &amp; Apply</button>
+    <button class="tab" data-tab="board">Job Board <span id="newBadge" class="badge hidden"></span></button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+  <div id="backendPill" class="pill" title="AI engine used for resume rewriting and cover letters"></div>
+</header>
+
+<main>
+  <!-- ============================================================ TAILOR -->
+  <section id="tab-tailor" class="panel active">
+    <div class="grid2">
+      <div class="col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Your resume</h2>
+            <div class="row gap">
+              <span id="resumeSaved" class="muted small"></span>
+              <label class="btn ghost small">Upload PDF / DOCX
+                <input id="resumeFile" type="file" accept=".pdf,.docx,.txt" hidden>
+              </label>
+            </div>
+          </div>
+          <textarea id="resume" rows="12" placeholder="Upload or paste your resume. It's saved locally and reused for every job."></textarea>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Job you're applying for</h2>
+            <span id="jobLink" class="small"></span></div>
+          <div class="row gap wrap">
+            <input id="company" placeholder="Company">
+            <input id="role" placeholder="Role title (e.g. Senior Data Engineer)">
+          </div>
+          <textarea id="jd" rows="12" placeholder="Paste the full job description"></textarea>
+          <div class="row gap wrap">
+            <label class="field">Tone
+              <select id="tone">
+                <option>confident</option><option>warm</option><option>formal</option><option>concise</option>
+              </select>
+            </label>
+            <input id="extra" class="grow" placeholder="Anything to mention? (notice period, referral, why this company...)">
+          </div>
+          <div class="row gap wrap actions">
+            <button id="btnAts" class="btn">Check ATS score <span class="tag">free</span></button>
+            <button id="btnTailor" class="btn primary">Tailor resume</button>
+            <button id="btnCover" class="btn primary">Write cover letter</button>
+            <button id="btnBoth" class="btn">Do both</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div id="atsCard" class="card hidden">
+          <div class="card-head"><h2>ATS match</h2><span class="muted small">keyword-based, offline</span></div>
+          <div class="ats-top">
+            <div class="score-wrap">
+              <div id="scoreBefore" class="score"></div>
+              <div class="muted small">current</div>
+            </div>
+            <div id="afterWrap" class="score-wrap hidden">
+              <div class="arrow">&rarr;</div>
+            </div>
+            <div id="afterWrap2" class="score-wrap hidden">
+              <div id="scoreAfter" class="score"></div>
+              <div class="muted small">tailored</div>
+            </div>
+            <div id="breakdown" class="breakdown"></div>
+          </div>
+          <h3>Matched skills</h3><div id="matched" class="chips"></div>
+          <h3>Missing skills</h3><div id="missing" class="chips"></div>
+          <h3>Missing keywords</h3><div id="missingKw" class="chips"></div>
+          <h3>Tips</h3><ul id="tips" class="tips"></ul>
+        </div>
+
+        <div id="resumeOutCard" class="card hidden">
+          <div class="card-head"><h2>Tailored resume</h2>
+            <div class="row gap">
+              <button class="btn ghost small" data-copy="resumeOut">Copy</button>
+              <button class="btn ghost small" id="dlResume">Download .docx</button>
+            </div>
+          </div>
+          <p id="resumeNote" class="note hidden"></p>
+          <textarea id="resumeOut" rows="18"></textarea>
+          <details id="changesBox"><summary>What changed (<span id="changesCount">0</span>)</summary>
+            <div id="changes"></div></details>
+          <div id="gapsBox" class="hidden"><h3>Gaps to address honestly</h3><ul id="gaps" class="tips"></ul></div>
+        </div>
+
+        <div id="coverCard" class="card hidden">
+          <div class="card-head"><h2>Cover letter</h2>
+            <div class="row gap">
+              <button class="btn ghost small" data-copy="coverOut">Copy</button>
+              <button class="btn ghost small" id="dlCover">Download .docx</button>
+            </div>
+          </div>
+          <p id="coverNote" class="note hidden"></p>
+          <label class="field">Email subject <input id="subject"></label>
+          <textarea id="coverOut" rows="16"></textarea>
+        </div>
+
+        <div id="emptyResults" class="card empty">
+          <p>Add your resume and a job description, then check the ATS score, tailor your resume or write a cover letter.</p>
+          <p class="muted small">Tip: in the <b>Job Board</b> tab, the <b>Tailor</b> button loads that job's description here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ BOARD -->
+  <section id="tab-board" class="panel">
+    <div class="card">
+      <div class="card-head wrap">
+        <div>
+          <h2>Data engineering jobs</h2>
+          <div id="fetchInfo" class="muted small"></div>
+        </div>
+        <div class="row-actions">
+          <button id="btnEstimate" class="btn hidden" title="Research pay for up to 20 shown jobs without a listed salary">Estimate pay</button>
+          <button id="btnCsv" class="btn">Download CSV</button>
+          <button id="btnFetch" class="btn primary">Refresh now</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <input id="q" placeholder="Search title, company, location">
+        <select id="fMode"><option value="">Any mode</option><option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option><option value="unknown">Unclear</option></select>
+        <select id="fStatus">
+          <option value="active">To review (new + saved)</option><option value="new">New</option>
+          <option value="saved">Saved</option><option value="applied">Applied</option>
+          <option value="interview">Interviewing</option><option value="ignored">Ignored</option>
+          <option value="">All</option></select>
+        <select id="fSort"><option value="score">Best match</option><option value="date">Newest found</option>
+          <option value="posted">Newest posted</option><option value="salary">Highest salary</option></select>
+        <label class="check"><input type="checkbox" id="fSenior"> Senior only</label>
+        <label class="check"><input type="checkbox" id="fSalary"> Pay known</label>
+        <label class="check"><input type="checkbox" id="fToday"> Found today</label>
+      </div>
+      <div class="table-wrap">
+        <table class="jobs">
+          <thead><tr>
+            <th>Found</th><th>Role</th><th>Mode</th><th>Location</th><th>Salary (LPA)</th>
+            <th>Match</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody id="jobRows"></tbody>
+        </table>
+      </div>
+      <p id="noJobs" class="muted hidden">No jobs match these filters.</p>
+      <p id="estOffline" class="muted small hidden">Pay estimates are off: start Salary Tracker (<code>salary_tracker\start_app.bat</code>) and reload this page.</p>
+    </div>
+
+    <div class="card">
+      <h2>More boards (pre-filtered searches)</h2>
+      <p class="muted small">These sites have no free API, so they open as filtered searches in your browser.</p>
+      <div id="searchLinks" class="links"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SETTINGS -->
+  <section id="tab-settings" class="panel">
+    <form id="settingsForm" class="card settings">
+      <h2>About you <span class="muted small">(used in cover letters)</span></h2>
+      <div class="grid3">
+        <label class="field">Name <input name="name"></label>
+        <label class="field">Email <input name="email"></label>
+        <label class="field">Phone <input name="phone"></label>
+        <label class="field">LinkedIn URL <input name="linkedin"></label>
+        <label class="field">Current location <input name="current_location"></label>
+        <label class="field">Years of experience <input name="years_experience"></label>
+      </div>
+
+      <h2>Job search</h2>
+      <div class="grid3">
+        <label class="field">Minimum salary (LPA) <input name="min_salary_lpa" type="number" min="0" step="1"></label>
+        <label class="check"><input type="checkbox" name="include_undisclosed_salary"> Keep jobs with undisclosed salary</label>
+        <label class="check"><input type="checkbox" name="remote_only"> Remote only (hide hybrid)</label>
+        <label class="check"><input type="checkbox" name="hide_service_companies"> Hide service companies (otherwise ranked lower)</label>
+      </div>
+      <div class="grid2">
+        <label class="field">Target role keywords (one per line)<textarea name="target_roles" rows="6"></textarea></label>
+        <label class="field">Seniority keywords<textarea name="seniority_keywords" rows="6"></textarea></label>
+        <label class="field">Exclude titles containing<textarea name="exclude_title_keywords" rows="5"></textarea></label>
+        <label class="field">Accepted hiring locations (remote jobs restricted elsewhere are hidden)<textarea name="allowed_locations" rows="5"></textarea></label>
+        <label class="field">Service companies (ranked lower)<textarea name="service_companies" rows="5"></textarea></label>
+        <label class="field">Also treat as services if the name contains<textarea name="service_company_keywords" rows="5"></textarea></label>
+      </div>
+
+      <h2>Company watchlist <span class="muted small">(career-page slugs)</span></h2>
+      <div class="grid3">
+        <label class="field">Greenhouse<textarea name="cb_greenhouse" rows="6"></textarea></label>
+        <label class="field">Lever<textarea name="cb_lever" rows="6"></textarea></label>
+        <label class="field">Ashby<textarea name="cb_ashby" rows="6"></textarea></label>
+      </div>
+
+      <h2>Optional: Indian job listings via Adzuna <span class="muted small">(free key at developer.adzuna.com)</span></h2>
+      <div class="grid3">
+        <label class="field">Adzuna app_id <input name="adzuna_app_id"></label>
+        <label class="field">Adzuna app_key <input name="adzuna_app_key"></label>
+      </div>
+
+      <h2>AI engine</h2>
+      <div class="grid3">
+        <label class="field">Backend
+          <select name="ai_backend">
+            <option value="auto">Auto</option>
+            <option value="cli">Claude Code CLI (your Claude plan)</option>
+            <option value="api">Anthropic API (ANTHROPIC_API_KEY)</option>
+            <option value="template">Templates only (free, offline)</option>
+          </select></label>
+        <label class="field">Model <input name="ai_model"></label>
+      </div>
+      <div class="row gap actions">
+        <button class="btn primary" type="submit">Save settings</button>
+        <span id="settingsSaved" class="muted small"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
